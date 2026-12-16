@@ -8,6 +8,7 @@ import { CaseNarrative } from "@/components/CaseNarrative";
 import { OrangePlanetShowreel } from "@/components/OrangePlanetShowreel";
 import { PlaceholderBanner } from "@/components/PlaceholderBanner";
 import { PlaceholderFigure } from "@/components/PlaceholderFigure";
+import { SmartBotPrototypes } from "@/components/SmartBotPrototypes";
 import { SmartWorkDesignDemo } from "@/components/SmartWorkDesignDemo";
 import {
   caseStudies,
@@ -89,7 +90,8 @@ export default async function CaseStudyPage({
             打开交互展示页 ↗
           </Link>
         )}
-        {study.slug !== "smartwork-design-skill" && (
+        {study.slug !== "smartwork-design-skill" &&
+          study.slug !== "smartbot" && (
           <PlaceholderBanner>
             {study.narrative.problem ||
             study.narrative.process ||
@@ -110,14 +112,17 @@ export default async function CaseStudyPage({
         {study.slug === "smartwork-design-skill" ? (
           <SmartWorkDesignDemo />
         ) : study.cover && study.coverSize ? (
-          <CaseCover
-            src={study.cover}
-            alt={`${study.title}封面`}
-            width={study.coverSize.width}
-            height={study.coverSize.height}
-            preload
-            unoptimized={study.coverAnimated}
-          />
+          <>
+            <CaseCover
+              src={study.cover}
+              alt={`${study.title}封面`}
+              width={study.coverSize.width}
+              height={study.coverSize.height}
+              preload
+              unoptimized={study.coverAnimated}
+            />
+            {study.slug === "smartbot" ? <SmartBotPrototypes /> : null}
+          </>
         ) : (
           <PlaceholderFigure
             caption={
@@ -128,6 +133,13 @@ export default async function CaseStudyPage({
         )}
       </div>
 
+      {study.overview ||
+      study.role ||
+      study.client ||
+      study.duration ||
+      study.tags.length > 0 ||
+      (study.slug !== "smartwork-design-skill" &&
+        study.slug !== "smartbot") ? (
       <section className="mt-14 grid gap-10 border-t border-rule pt-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,0.7fr)]">
         {study.overview ? (
           <div className="space-y-4">
@@ -188,16 +200,19 @@ export default async function CaseStudyPage({
               ) : null}
             </dl>
           ) : null}
-          {study.slug !== "smartwork-design-skill" && (
+          {study.slug !== "smartwork-design-skill" &&
+            study.slug !== "smartbot" && (
             <CaseLinks figma={study.links?.figma} live={study.links?.live} />
           )}
         </div>
       </section>
+      ) : null}
 
       <div className="mt-16">
         <CaseNarrative study={study} />
       </div>
 
+      {study.slug === "smartbot" ? null : (
       <div className="mt-16">
         {study.slug === "smartwork-design-skill" ? null : study.journey && study.journey.length > 0 ? (
           <CaseJourneyGallery frames={study.journey} locale={study.locale} />
@@ -211,6 +226,7 @@ export default async function CaseStudyPage({
           />
         )}
       </div>
+      )}
 
       <nav
         aria-label="More case studies"

@@ -14,5 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
   }));
 
-  return [...staticRoutes, ...caseRoutes];
+  const smartbotPrototypes = ["citrus", "glacier", "porcelain"].map((theme) => ({
+    url: new URL(`/work/smartbot/${theme}`, site.url).toString(),
+    lastModified,
+  }));
+
+  return [...staticRoutes, ...caseRoutes, ...smartbotPrototypes];
 }
