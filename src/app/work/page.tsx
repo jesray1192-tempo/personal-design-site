@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Selected case studies from Jessica Ray — 桔子星球漫游日记, SmartWork Design Skill, D-Hub, and AgentHub.",
+    "Selected case studies from Jessica Ray — 桔子星球漫游日记, SmartWork Design Skill, D-Hub, AgentHub, and SmartBot.",
   path: "/work",
 });
 
