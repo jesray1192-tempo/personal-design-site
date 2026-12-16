@@ -8,6 +8,8 @@ type CaseCoverProps = {
   height: number;
   /** Preload the hero (LCP) image. Next.js 16 prefers this over `priority`. */
   preload?: boolean;
+  /** Serve an animated cover unchanged so frames and transparency survive. */
+  unoptimized?: boolean;
 };
 
 export function CaseCover({
@@ -16,6 +18,7 @@ export function CaseCover({
   width,
   height,
   preload = false,
+  unoptimized = false,
 }: CaseCoverProps) {
   return (
     <figure>
@@ -28,6 +31,7 @@ export function CaseCover({
           className="h-auto w-full max-w-[17.5rem] sm:max-w-[20rem]"
           sizes="(min-width: 640px) 20rem, min(100vw - 5rem, 17.5rem)"
           preload={preload}
+          unoptimized={unoptimized || undefined}
         />
       </div>
     </figure>

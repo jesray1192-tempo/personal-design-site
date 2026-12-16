@@ -19,9 +19,11 @@ export function CaseCard({ study, featured = false }: CaseCardProps) {
         </p>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-3">
-            <p className="text-sm text-muted">
-              {study.year} · {study.role}
-            </p>
+            {study.year || study.role ? (
+              <p className="text-sm text-muted">
+                {[study.year, study.role].filter(Boolean).join(" · ")}
+              </p>
+            ) : null}
             <h3
               lang={study.locale}
               className={`font-serif tracking-tight text-ink group-hover:underline ${
@@ -32,22 +34,26 @@ export function CaseCard({ study, featured = false }: CaseCardProps) {
             >
               {study.title}
             </h3>
-            <p
-              lang={study.locale}
-              className="max-w-2xl text-base leading-relaxed text-muted"
-            >
-              {study.dek}
-            </p>
-            <ul className="flex flex-wrap gap-2 pt-1" aria-label="Topics">
-              {study.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="border border-rule px-2 py-0.5 text-xs tracking-wide text-muted uppercase"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            {study.dek ? (
+              <p
+                lang={study.locale}
+                className="max-w-2xl text-base leading-relaxed text-muted"
+              >
+                {study.dek}
+              </p>
+            ) : null}
+            {study.tags.length > 0 ? (
+              <ul className="flex flex-wrap gap-2 pt-1" aria-label="Topics">
+                {study.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="border border-rule px-2 py-0.5 text-xs tracking-wide text-muted uppercase"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
           {study.cover && study.coverSize ? (
             <Image
@@ -59,6 +65,7 @@ export function CaseCard({ study, featured = false }: CaseCardProps) {
                 featured ? "sm:w-[5.5rem]" : ""
               }`}
               sizes="88px"
+              unoptimized={study.coverAnimated || undefined}
             />
           ) : null}
         </div>

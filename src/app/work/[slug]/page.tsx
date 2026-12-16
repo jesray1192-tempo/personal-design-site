@@ -8,6 +8,7 @@ import { CaseNarrative } from "@/components/CaseNarrative";
 import { OrangePlanetShowreel } from "@/components/OrangePlanetShowreel";
 import { PlaceholderBanner } from "@/components/PlaceholderBanner";
 import { PlaceholderFigure } from "@/components/PlaceholderFigure";
+import { SmartBotPrototypes } from "@/components/SmartBotPrototypes";
 import { SmartWorkDesignDemo } from "@/components/SmartWorkDesignDemo";
 import {
   caseStudies,
@@ -36,7 +37,7 @@ export async function generateMetadata({
 
   return pageMetadata({
     title: study.title,
-    description: study.dek,
+    description: study.dek || study.title,
     path: `/work/${study.slug}`,
   });
 }
@@ -71,28 +72,37 @@ export default async function CaseStudyPage({
 
       <header className="mt-8 max-w-4xl space-y-6">
         <p className="font-serif text-sm tracking-[0.2em] text-muted">
-          {study.number} / {study.year}
+          {study.year ? `${study.number} / ${study.year}` : study.number}
         </p>
         <h1 lang={study.locale} className="text-4xl leading-[1.08] sm:text-6xl">
           {study.title}
         </h1>
-        <p
-          lang={study.locale}
-          className="max-w-3xl text-lg leading-relaxed text-muted sm:text-xl"
-        >
-          {study.dek}
-        </p>
+        {study.dek ? (
+          <p
+            lang={study.locale}
+            className="max-w-3xl text-lg leading-relaxed text-muted sm:text-xl"
+          >
+            {study.dek}
+          </p>
+        ) : null}
         {study.slug === "smartwork-design-skill" && (
           <Link href="/smartwork-design" className="inline-flex border border-ink bg-ink px-4 py-2 text-sm text-paper no-underline hover:text-paper">
             打开交互展示页 ↗
           </Link>
         )}
-        {study.slug !== "smartwork-design-skill" && (
+        {study.slug !== "smartwork-design-skill" &&
+          study.slug !== "smartbot" && (
           <PlaceholderBanner>
-            Case template is fixed to 问题 / 过程 / 结果. Copy is live.
+            {study.narrative.problem ||
+            study.narrative.process ||
+            study.narrative.result
+              ? "Case template is fixed to 问题 / 过程 / 结果. Copy is live."
+              : "Case template is fixed to 问题 / 过程 / 结果. Copy is not written yet."}
             {study.journey && study.journey.length > 0
               ? " Journey stills are live."
-              : " Figures stay placeholders until stills land."}{" "}
+              : study.cover
+                ? " Cover is live. Other figures stay placeholders until stills land."
+                : " Figures stay placeholders until stills land."}{" "}
             Do not use this page for investment-product work.
           </PlaceholderBanner>
         )}
@@ -102,13 +112,17 @@ export default async function CaseStudyPage({
         {study.slug === "smartwork-design-skill" ? (
           <SmartWorkDesignDemo />
         ) : study.cover && study.coverSize ? (
-          <CaseCover
-            src={study.cover}
-            alt={`${study.title}封面`}
-            width={study.coverSize.width}
-            height={study.coverSize.height}
-            preload
-          />
+          <>
+            <CaseCover
+              src={study.cover}
+              alt={`${study.title}封面`}
+              width={study.coverSize.width}
+              height={study.coverSize.height}
+              preload
+              unoptimized={study.coverAnimated}
+            />
+            {study.slug === "smartbot" ? <SmartBotPrototypes /> : null}
+          </>
         ) : (
           <PlaceholderFigure
             caption={
@@ -119,59 +133,86 @@ export default async function CaseStudyPage({
         )}
       </div>
 
+      {study.overview ||
+      study.role ||
+      study.client ||
+      study.duration ||
+      study.tags.length > 0 ||
+      (study.slug !== "smartwork-design-skill" &&
+        study.slug !== "smartbot") ? (
       <section className="mt-14 grid gap-10 border-t border-rule pt-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,0.7fr)]">
-        <div className="space-y-4">
-          <h2 className="text-2xl sm:text-3xl">Overview</h2>
-          <p lang={study.locale} className="text-lg leading-relaxed text-muted">
-            {study.overview}
-          </p>
-        </div>
+        {study.overview ? (
+          <div className="space-y-4">
+            <h2 className="text-2xl sm:text-3xl">Overview</h2>
+            <p lang={study.locale} className="text-lg leading-relaxed text-muted">
+              {study.overview}
+            </p>
+          </div>
+        ) : (
+          <div />
+        )}
         <div className="space-y-8 border-t border-rule pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-          <dl className="space-y-5">
-            <div>
-              <dt className="text-sm tracking-[0.14em] text-muted uppercase">
-                Role
-              </dt>
-              <dd className="mt-1 font-serif text-xl">{study.role}</dd>
-            </div>
-            <div>
-              <dt className="text-sm tracking-[0.14em] text-muted uppercase">
-                Client
-              </dt>
-              <dd className="mt-1 font-serif text-xl">{study.client}</dd>
-            </div>
-            <div>
-              <dt className="text-sm tracking-[0.14em] text-muted uppercase">
-                Duration
-              </dt>
-              <dd className="mt-1 font-serif text-xl">{study.duration}</dd>
-            </div>
-            <div>
-              <dt className="text-sm tracking-[0.14em] text-muted uppercase">
-                Focus
-              </dt>
-              <dd className="mt-2 flex flex-wrap gap-2">
-                {study.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="border border-rule px-2 py-0.5 text-xs tracking-wide uppercase"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          </dl>
-          {study.slug !== "smartwork-design-skill" && (
+          {study.role ||
+          study.client ||
+          study.duration ||
+          study.tags.length > 0 ? (
+            <dl className="space-y-5">
+              {study.role ? (
+                <div>
+                  <dt className="text-sm tracking-[0.14em] text-muted uppercase">
+                    Role
+                  </dt>
+                  <dd className="mt-1 font-serif text-xl">{study.role}</dd>
+                </div>
+              ) : null}
+              {study.client ? (
+                <div>
+                  <dt className="text-sm tracking-[0.14em] text-muted uppercase">
+                    Client
+                  </dt>
+                  <dd className="mt-1 font-serif text-xl">{study.client}</dd>
+                </div>
+              ) : null}
+              {study.duration ? (
+                <div>
+                  <dt className="text-sm tracking-[0.14em] text-muted uppercase">
+                    Duration
+                  </dt>
+                  <dd className="mt-1 font-serif text-xl">{study.duration}</dd>
+                </div>
+              ) : null}
+              {study.tags.length > 0 ? (
+                <div>
+                  <dt className="text-sm tracking-[0.14em] text-muted uppercase">
+                    Focus
+                  </dt>
+                  <dd className="mt-2 flex flex-wrap gap-2">
+                    {study.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="border border-rule px-2 py-0.5 text-xs tracking-wide uppercase"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+          ) : null}
+          {study.slug !== "smartwork-design-skill" &&
+            study.slug !== "smartbot" && (
             <CaseLinks figma={study.links?.figma} live={study.links?.live} />
           )}
         </div>
       </section>
+      ) : null}
 
       <div className="mt-16">
         <CaseNarrative study={study} />
       </div>
 
+      {study.slug === "smartbot" ? null : (
       <div className="mt-16">
         {study.slug === "smartwork-design-skill" ? null : study.journey && study.journey.length > 0 ? (
           <CaseJourneyGallery frames={study.journey} locale={study.locale} />
@@ -185,6 +226,7 @@ export default async function CaseStudyPage({
           />
         )}
       </div>
+      )}
 
       <nav
         aria-label="More case studies"

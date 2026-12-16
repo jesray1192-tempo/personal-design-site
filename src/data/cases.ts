@@ -44,6 +44,8 @@ export type CaseStudy = {
     width: number;
     height: number;
   };
+  /** Animated covers must be served as-is so the frames and alpha survive. */
+  coverAnimated?: boolean;
   /** Sequential journey stills after the narrative. Omit until assets exist. */
   journey?: CaseJourneyFrame[];
   /** Captions for PlaceholderFigure slots until real images land. */
@@ -63,6 +65,8 @@ export type CaseStudy = {
  * showreel whose cover is the UFO gif (`page-hero.gif`). The flower gif
  * (`public/home-hero.gif`) is the homepage hero only.
  * D-Hub, AgentHub, and SmartWork Design Skill copy is live; figures wait for stills.
+ * SmartBot is title-only. Its narrative stays empty, and its cover is the
+ * standing smile at `public/cases/smartbot/cover.webp`.
  */
 export const caseStudies: CaseStudy[] = [
   {
@@ -212,6 +216,27 @@ export const caseStudies: CaseStudy[] = [
       hero: "AgentHub 会话 — 任务、工具调用与可打断的进行中状态。",
       secondary: "回放 / Trace：一次 Agent 运行用了什么上下文和工具。",
     },
+  },
+  {
+    slug: "smartbot",
+    number: "05",
+    title: "SmartBot",
+    dek: "",
+    year: "",
+    role: "",
+    client: "",
+    duration: "",
+    featured: true,
+    tags: [],
+    overview: "",
+    narrative: {
+      problem: "",
+      process: "",
+      result: "",
+    },
+    cover: "/cases/smartbot/cover.webp",
+    coverSize: { width: 640, height: 640 },
+    coverAnimated: true,
   },
 ];
 

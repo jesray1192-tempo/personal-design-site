@@ -72,7 +72,8 @@ export default function HomePage() {
 
         <div className="mt-10">
           <PlaceholderBanner>
-            Selected work lists 桔子星球, SmartWork, D-Hub, and AgentHub. Swap
+            Selected work lists 桔子星球, SmartWork, D-Hub, AgentHub, and
+            SmartBot. Swap
             remaining [PLACEHOLDER] copy for Jessica&apos;s voice. Do not add
             investment work.
           </PlaceholderBanner>
