@@ -8,7 +8,7 @@ import { CaseNarrative } from "@/components/CaseNarrative";
 import { OrangePlanetShowreel } from "@/components/OrangePlanetShowreel";
 import { PlaceholderBanner } from "@/components/PlaceholderBanner";
 import { PlaceholderFigure } from "@/components/PlaceholderFigure";
-import { SmartBotPrototypes } from "@/components/SmartBotPrototypes";
+import { SmartBotStories, SmartBotPrototypes } from "@/components/SmartBotPrototypes";
 import { SmartWorkDesignDemo } from "@/components/SmartWorkDesignDemo";
 import {
   caseStudies,
@@ -113,14 +113,17 @@ export default async function CaseStudyPage({
           <SmartWorkDesignDemo />
         ) : study.cover && study.coverSize ? (
           <>
-            <CaseCover
-              src={study.cover}
-              alt={`${study.title}封面`}
-              width={study.coverSize.width}
-              height={study.coverSize.height}
-              preload
-              unoptimized={study.coverAnimated}
-            />
+            <div className={study.slug === "smartbot" ? "grid items-center gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16" : undefined}>
+              <CaseCover
+                src={study.cover}
+                alt={`${study.title}封面`}
+                width={study.coverSize.width}
+                height={study.coverSize.height}
+                preload
+                unoptimized={study.coverAnimated}
+              />
+              {study.slug === "smartbot" ? <SmartBotStories /> : null}
+            </div>
             {study.slug === "smartbot" ? <SmartBotPrototypes /> : null}
           </>
         ) : (

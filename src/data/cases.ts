@@ -65,8 +65,7 @@ export type CaseStudy = {
  * showreel whose cover is the UFO gif (`page-hero.gif`). The flower gif
  * (`public/home-hero.gif`) is the homepage hero only.
  * D-Hub, AgentHub, and SmartWork Design Skill copy is live; figures wait for stills.
- * SmartBot is title-only. Its narrative stays empty, and its cover is the
- * standing smile at `public/cases/smartbot/cover.webp`.
+ * SmartBot links to three chapters in public/smartbot/stories.html.
  */
 export const caseStudies: CaseStudy[] = [
   {
@@ -221,18 +220,23 @@ export const caseStudies: CaseStudy[] = [
     slug: "smartbot",
     number: "05",
     title: "SmartBot",
-    dek: "",
-    year: "",
-    role: "",
+    dek: "从交代一次，到隔天继续。个人 AI 助理怎样才能让人放心把工作交出去？",
+    year: "2026",
+    role: "产品体验设计",
     client: "",
     duration: "",
     featured: true,
-    tags: [],
-    overview: "",
+    tags: ["产品定义", "人机协作", "AI Product Building"],
+    locale: "zh-Hans",
+    overview:
+      "我负责 SmartBot 整体体验设计。以日常办公为起点，我和团队一起探索个人助理如何跨天跟进、交付可核对的成果。我重点定义了助理能主动做到哪一步、何时需要本人决定，并把这些判断带进了可交互的原型。",
     narrative: {
-      problem: "",
-      process: "",
-      result: "",
+      problem:
+        "一句“周五能上线吗”背后，可能有一份暂定排期、一条未经证实的群消息，还有一项没跑完的测试。即使对话已经结束，用户仍然要自己记着下一步。",
+      process:
+        "我用简报、持续跟进和交付串起一周的工作。消息来源决定能否确认，用户的措辞决定偏好能记多久，任务范围决定旧授权是否仍然有效。再用 Mikan 的状态反馈和控件原型，检查这些规则在界面里能不能被看懂。",
+      result:
+        "在不同的验证场景中，团队分别确认了离线改稿能保留历史、两端批准同一请求只执行一次，以及改变操作范围会触发重新确认。下一步，我想知道用户隔天回来会不会少花时间核对，以及下周是否愿意再次交办。",
     },
     cover: "/cases/smartbot/cover.webp",
     coverSize: { width: 640, height: 640 },
